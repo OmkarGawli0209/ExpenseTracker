@@ -27,6 +27,10 @@ function App() {
     
 
   }
+  const deleteExpense = (id)=>{
+    setExpenses((prev)=>prev.filter((todo)=> todo.id !== id));
+
+  }
   useEffect(() => {
    localStorage.setItem('expenses',JSON.stringify(expenses))
     
@@ -40,7 +44,7 @@ function App() {
  
   return (
     <>
-    <ExpenseContextProvider value={{income,setIncome,TotalExpense,balance,addExpense,expenses}}>
+    <ExpenseContextProvider value={{income,setIncome,TotalExpense,balance,addExpense,expenses,deleteExpense}}>
     <Header/>
     <ExpenseInfo />
      <Chart/>

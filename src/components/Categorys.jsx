@@ -3,7 +3,7 @@ import { Pen, Trash5} from 'reicon-react'
 import { useExpense } from './context/expenseContext'
 
 export const Categorys = () => {
-  const{expenses}=useExpense();
+  const{expenses,deleteExpense}=useExpense();
   return (
     <main className='w-full max-w-7xl mx-auto'>
       <div className='mb-6 mx-4 flex flex-col items-start gap-4  sm:flex-row sm:items-center sm:justify-between'>
@@ -59,7 +59,7 @@ export const Categorys = () => {
               
               <td className='flex gap-3'>
                 <button><Pen size={24} /></button>
-                <button><Trash5 size={24} /></button>
+                <button onClick={()=>{deleteExpense(e.id)}}><Trash5 size={24} /></button>
               </td>
             </tr>
 
