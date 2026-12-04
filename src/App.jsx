@@ -31,6 +31,12 @@ function App() {
     setExpenses((prev)=>prev.filter((todo)=> todo.id !== id));
 
   }
+  const updateExpense = (id,updatedExpense)=>{
+    setExpenses((prev)=>
+      prev.map(expense => expense.id === id ? {...expense,...updatedExpense}: expense))
+  };
+
+  
   useEffect(() => {
    localStorage.setItem('expenses',JSON.stringify(expenses))
     
@@ -44,7 +50,7 @@ function App() {
  
   return (
     <>
-    <ExpenseContextProvider value={{income,setIncome,TotalExpense,balance,addExpense,expenses,deleteExpense}}>
+    <ExpenseContextProvider value={{income,setIncome,TotalExpense,balance,addExpense,expenses,deleteExpense,updateExpense}}>
     <Header/>
     <ExpenseInfo />
      <Chart/>
@@ -58,3 +64,7 @@ function App() {
 }
 
 export default App
+// bug , if enter an expense of previous month then its deducted from cuurent month
+//update,show by category,search functionality
+//ui alignment
+//***ai Feature */

@@ -11,7 +11,7 @@ export const expenses = createContext({
     }
   ],
   addExpense:()=>{},
-  updateExpense:()=>{},
+  updateExpense:(id,updatedExpense)=>{},
   deleteExpense:(id)=>{},
   
 });
