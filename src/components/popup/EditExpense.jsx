@@ -1,9 +1,15 @@
 
-import { X } from 'reicon-react';
+import { Category, X } from 'reicon-react';
 import { useExpense } from '../context/expenseContext';
 import { useState } from 'react';
-export const EditExpense = ({onClose}) => {
+export const EditExpense = ({expense,onClose}) => {
 const{updateExpense}=useExpense();
+const[updatedExpense,setNewExpense]=useState({
+  title:expense.title,
+  amount:expense.amount,
+  category:expense.category,
+  date:expense.date,
+});
 
   return (
    <div className='inset-0 fixed z-20 flex items-center justify-center bg-black/40 p-10'>
@@ -12,16 +18,21 @@ const{updateExpense}=useExpense();
     <button className="" onClick={onClose}><X size={18} /></button>
   </div>
    <form className='flex flex-col gap-4' onSubmit={(e)=>{
-   updateExpense();
     e.preventDefault();
+  
+    updateExpense(expense.id,{
+      ...updatedExpense
+      
+    });
+    
     onClose();
    }}>
             <label >Expense Title</label>
-            <input required type="text" className="w-full rounded-lg border border-gray-400 py-2 px-3 outline-none focus:border-green-500" />
+            <input  type="text" className="w-full rounded-lg border border-gray-400 py-2 px-3 outline-none focus:border-green-500" value={updatedExpense.title} onChange={(e)=>setNewExpense({...updatedExpense,title:e.target.value})}/>
             <label >Amount (₹)</label>
-            <input required type="number" className="w-full rounded-lg border border-gray-400 py-2 px-3 outline-none focus:border-green-500" min={1}  />
+            <input  type="number" className="w-full rounded-lg border border-gray-400 py-2 px-3 outline-none focus:border-green-500" min={1} value={updatedExpense.amount} onChange={(e)=>setNewExpense({...updatedExpense,amount:Number(e.target.value)})} />
             <label>Category</label>
-            <select required name="category" id="category" className="w-full rounded-lg border border-gray-400 py-2 px-3 outline-none " >
+            <select  name="category" id="category" className="w-full rounded-lg border border-gray-400 py-2 px-3 outline-none " value={updatedExpense.category} onChange={(e)=>setNewExpense({...updatedExpense,category:e.target.value})}>
               <option value="">Select Category</option>
               <option value="Food">Food</option>
               <option value="Transport">Transport</option>
@@ -34,7 +45,7 @@ const{updateExpense}=useExpense();
             </select>
 
             <label >Date</label>
-            <input required type="date" className="w-full rounded-lg border border-gray-400 py-2 px-3 outline-none focus:border-green-500" />
+            <input  type="date" className="w-full rounded-lg border border-gray-400 py-2 px-3 outline-none focus:border-green-500" value={updatedExpense.date} onChange={(e)=>setNewExpense({...updatedExpense,date:e.target.value})}/>
             <div className="mt-5 flex justify-end gap-3">
               <button className="px-4 py-2 rounded-lg border border-green-400 text-[#059669] transition hover:bg-[#059669] hover:text-white ">Save Changes</button>
               <button className="px-4 py-2 rounded-lg border border-red-200 text-red-500 transition hover:bg-red-500 hover:text-white" type="button" onClick={onClose}>Cancel</button>
