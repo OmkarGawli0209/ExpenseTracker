@@ -7,11 +7,15 @@ export const Categorys = () => {
   const{expenses,deleteExpense}=useExpense();
   const[selectExpense,setSelectedExpense]=useState(null);
   const[query,setQuery]=useState("");
-  const result = expenses.filter((expense)=>
-    expense.title.toLowerCase().includes(query.toLowerCase()) || expense.date.toLowerCase().includes(query.toLowerCase())
-);
-const[category,setCategory]=useState("All");
-const isFiltering = query.trim()!="";
+  const[category,setCategory]=useState("All");
+  const result = expenses.filter((expense)=>{
+  const matchesSearch =  expense.title.toLowerCase().includes(query.toLowerCase()) || expense.date.toLowerCase().includes(query.toLowerCase());
+  const  matchesCategory = category === "All" || expense.category ===category;
+  return matchesSearch && matchesCategory;
+
+});
+
+const isFiltering = query.trim() !== "" || category !== "All";
   
   return (
     <main className='w-full max-w-7xl mx-auto'>
@@ -33,15 +37,16 @@ const isFiltering = query.trim()!="";
             onChange={(e)=>setQuery(e.target.value)}
 
           />
-          <select className='w-full  min-w-0  rounded-lg border border-slate-300 bg-white px-4 py-3 sm:max-w-xs '>
-            <option>All Categories</option>
-            <option >Food</option>
-            <option >Transport</option>
-            <option >Shopping</option>
-            <option >Entertainment</option>
-            <option >Health</option>
-            <option >Education</option>
-            <option >Other</option>
+          <select className='w-full  min-w-0  rounded-lg border border-slate-300 bg-white px-4 py-3 sm:max-w-xs ' value={category} onChange={(e)=>setCategory(e.target.value)}>
+            <option value="All">All Categories</option>
+            <option value="Food" >Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Health">Health</option>
+            <option value="Education">Education</option>
+             <option value="Loan">Loan(Emi)</option>
+            <option value="Other">Other</option>
 
 
 
@@ -52,10 +57,10 @@ const isFiltering = query.trim()!="";
           isFiltering ? 
 
       (  <section className='filter-data'>
-        {query.trim() !== "" &&
-         (result.length > 0 ? (
+        
+         {
+         result.length > 0 ? (
           <div className='mt-6 overflow-x-auto'>
-          <h1 className='font-bold text-3xl text-green-700'>Results</h1>
           <table className='w-full table-fixed text-left [&_th]:py-4 [&_th]:px-4 [&_td]:px-4 [&_td]:py-4'>
            <thead>
             <tr className='border-b border-slate-200 bg-slate-50'>
@@ -92,11 +97,11 @@ const isFiltering = query.trim()!="";
         </div> 
           
         ):
-        ( <div className='flex justify-center items-center'>
-          <p className='text-red-500 font-bold font-serif text-3xl'>NOT FOUND....</p>
+        ( <div className='flex justify-center items-center mt-6'>
+          <p className='text-red-500 font-bold font-serif text-3xl p-6'>NOT FOUND....</p>
         </div>
 
-        ))}
+        )}
         </section>
       ):
       
@@ -140,11 +145,13 @@ const isFiltering = query.trim()!="";
         </div>
         </section> 
        )
-}
-        
 
+     
 
+      }
       </div>
+
+
 
            {selectExpense && <EditExpense expense={selectExpense} onClose={()=>setSelectedExpense(null)}  />}
     </main>

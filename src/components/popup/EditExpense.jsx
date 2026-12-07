@@ -40,6 +40,7 @@ const[updatedExpense,setNewExpense]=useState({
               <option value="Entertainment">Entertainment</option>
               <option value="Health">Health</option>
               <option value="Education">Education</option>
+               <option value="Loan">Loan(Emi)</option>
               <option value="Other">Other</option>
 
             </select>
